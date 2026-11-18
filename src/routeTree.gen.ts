@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendaRouteImport } from './routes/agenda'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as LaClinicaRouteImport } from './routes/la-clinica'
+import { Route as EspecialidadesIndexRouteImport } from './routes/especialidades.index'
+import { Route as EspecialidadesSlugRouteImport } from './routes/especialidades.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendaRoute = AgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaClinicaRoute = LaClinicaRouteImport.update({
+  id: '/la-clinica',
+  path: '/la-clinica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EspecialidadesIndexRoute = EspecialidadesIndexRouteImport.update({
+  id: '/especialidades/',
+  path: '/especialidades/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EspecialidadesSlugRoute = EspecialidadesSlugRouteImport.update({
+  id: '/especialidades/$slug',
+  path: '/especialidades/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/contacto': typeof ContactoRoute
+  '/la-clinica': typeof LaClinicaRoute
+  '/especialidades/$slug': typeof EspecialidadesSlugRoute
+  '/especialidades/': typeof EspecialidadesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/contacto': typeof ContactoRoute
+  '/la-clinica': typeof LaClinicaRoute
+  '/especialidades/$slug': typeof EspecialidadesSlugRoute
+  '/especialidades': typeof EspecialidadesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/contacto': typeof ContactoRoute
+  '/la-clinica': typeof LaClinicaRoute
+  '/especialidades/$slug': typeof EspecialidadesSlugRoute
+  '/especialidades/': typeof EspecialidadesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agenda'
+    | '/contacto'
+    | '/la-clinica'
+    | '/especialidades/$slug'
+    | '/especialidades/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agenda'
+    | '/contacto'
+    | '/la-clinica'
+    | '/especialidades/$slug'
+    | '/especialidades'
+  id:
+    | '__root__'
+    | '/'
+    | '/agenda'
+    | '/contacto'
+    | '/la-clinica'
+    | '/especialidades/$slug'
+    | '/especialidades/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendaRoute: typeof AgendaRoute
+  ContactoRoute: typeof ContactoRoute
+  LaClinicaRoute: typeof LaClinicaRoute
+  EspecialidadesSlugRoute: typeof EspecialidadesSlugRoute
+  EspecialidadesIndexRoute: typeof EspecialidadesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agenda': {
+      id: '/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AgendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/la-clinica': {
+      id: '/la-clinica'
+      path: '/la-clinica'
+      fullPath: '/la-clinica'
+      preLoaderRoute: typeof LaClinicaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/especialidades/': {
+      id: '/especialidades/'
+      path: '/especialidades'
+      fullPath: '/especialidades/'
+      preLoaderRoute: typeof EspecialidadesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/especialidades/$slug': {
+      id: '/especialidades/$slug'
+      path: '/especialidades/$slug'
+      fullPath: '/especialidades/$slug'
+      preLoaderRoute: typeof EspecialidadesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendaRoute: AgendaRoute,
+  ContactoRoute: ContactoRoute,
+  LaClinicaRoute: LaClinicaRoute,
+  EspecialidadesSlugRoute: EspecialidadesSlugRoute,
+  EspecialidadesIndexRoute: EspecialidadesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
