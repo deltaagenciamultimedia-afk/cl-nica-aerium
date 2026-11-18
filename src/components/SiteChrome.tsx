@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Menu, X, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import logo from "@/assets/aerium-logo.jpg.asset.json";
 import { contact, whatsappLink } from "@/lib/site";
+import { Reveal, ScrollProgressBar } from "@/components/Motion";
 
 const nav = [
   { to: "/la-clinica", label: "La Clínica" },
@@ -14,10 +15,11 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-background/85 backdrop-blur">
+      <ScrollProgressBar />
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         <Link to="/" aria-label="Aerium Medical Center, inicio">
-          <img src={logo.url} alt="Aerium Medical Center" className="h-14 w-auto" />
+          <img src={logo.url} alt="Aerium Medical Center" className="h-14 w-auto mix-blend-multiply" />
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
           {nav.map((n) => (
@@ -61,9 +63,9 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: st
   return (
     <section className="bg-soft">
       <div className="mx-auto max-w-7xl px-5 py-20">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold text-primary md:text-5xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+        <Reveal><p className="eyebrow">{eyebrow}</p></Reveal>
+        <Reveal delay={100}><h1 className="mt-4 max-w-3xl text-5xl font-normal text-primary md:text-6xl">{title}</h1></Reveal>
+        {intro && <Reveal delay={200}><p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p></Reveal>}
       </div>
     </section>
   );
@@ -72,13 +74,13 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: st
 export function CtaBand() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-20">
-      <div className="bg-brand flex flex-col items-start justify-between gap-6 rounded-3xl p-10 text-primary-foreground md:flex-row md:items-center md:p-14">
+      <Reveal dir="zoom" className="bg-brand flex flex-col items-start justify-between gap-6 rounded-3xl p-10 text-primary-foreground md:flex-row md:items-center md:p-14">
         <div>
           <h2 className="text-3xl font-semibold">Cuidamos tu salud en cada etapa de la vida.</h2>
           <p className="mt-2 opacity-85">Solicita tu cita y nuestro equipo te confirmará por el canal que prefieras.</p>
         </div>
         <CtaButton variant="light" />
-      </div>
+      </Reveal>
     </section>
   );
 }

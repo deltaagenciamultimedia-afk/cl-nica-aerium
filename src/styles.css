@@ -70,13 +70,13 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.99 0.004 220);
+  --background: oklch(0.975 0.004 200);
   --foreground: oklch(0.26 0.09 263);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.26 0.09 263);
@@ -139,3 +139,14 @@
   text-transform: uppercase;
   color: var(--color-accent);
 }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal[data-dir="left"] { transform: translateX(-48px); }
+.reveal[data-dir="right"] { transform: translateX(48px); }
+.reveal[data-dir="zoom"] { transform: scale(0.92); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+.arch { border-radius: 999px 999px 0 0; }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; background-image: var(--gradient-brand); z-index: 60; }
