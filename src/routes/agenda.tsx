@@ -22,7 +22,7 @@ function Agenda() {
   const [sent, setSent] = useState(false);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as { nombre: string; documento: string; telefono: string; correo: string; servicio: string; tipo: string; asegurador: string; fecha: string; franja: string; motivo: string };
     const msg = [
       "Hola, quiero solicitar una cita en Aerium Medical Center.",
       `Nombre: ${d.nombre}`, `Documento: ${d.documento}`, `Teléfono: ${d.telefono}`,
@@ -65,7 +65,7 @@ function Agenda() {
         </form>
         <aside className="space-y-5">
           <h2 className="text-2xl font-semibold text-primary">Canales directos</h2>
-          <a href={`tel:+57${contact.phones[0].replace(/\s/g, "")}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Phone className="text-accent" />{contact.phones.join(" · ")}</a>
+          <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Phone className="text-accent" />{contact.phones.join(" · ")}</a>
           <a href={whatsappLink("Hola, quiero agendar una cita.")} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><MessageCircle className="text-accent" />Escríbenos por WhatsApp</a>
           <a href={`mailto:${contact.email}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Mail className="text-accent" />{contact.email}</a>
           <div className="flex gap-3 rounded-2xl bg-soft p-5"><Clock className="shrink-0 text-accent" /><div><p className="font-semibold text-primary">Asignación de citas</p><p className="text-sm text-muted-foreground">{contact.hours}</p></div></div>
