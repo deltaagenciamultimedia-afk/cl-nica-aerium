@@ -3,6 +3,7 @@ import { Stethoscope, Microscope, HeartHandshake, UserRound, ArrowRight } from "
 import hero from "@/assets/clinica-hero.jpg";
 import { CtaBand, CtaButton } from "@/components/SiteChrome";
 import { specialties } from "@/lib/site";
+import { SpecialtyCard } from "@/components/SpecialtyCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,14 +60,8 @@ function Index() {
       <section className="mx-auto max-w-7xl px-5 py-10">
         <p className="eyebrow">Especialidades</p>
         <h2 className="mt-3 text-3xl font-semibold text-primary md:text-4xl">Más que servicios, soluciones integrales en salud.</h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {specialties.map((s) => (
-            <Link key={s.slug} to="/especialidades/$slug" params={{ slug: s.slug }} className="group rounded-3xl border border-border bg-card p-7 transition hover:-translate-y-1 hover:shadow-soft">
-              <h3 className="text-xl font-semibold text-primary">{s.name}</h3>
-              <p className="mt-3 text-sm text-muted-foreground">{s.tagline}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">Conocer más <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-            </Link>
-          ))}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {specialties.map((s) => <SpecialtyCard key={s.slug} s={s} />)}
         </div>
       </section>
       <CtaBand />

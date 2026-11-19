@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { SpecialtyCard } from "@/components/SpecialtyCard";
 import { CtaBand, PageHero } from "@/components/SiteChrome";
 import { specialties } from "@/lib/site";
 
@@ -19,15 +19,8 @@ function Especialidades() {
   return (
     <>
       <PageHero eyebrow="Especialidades" title="Portafolio de servicios" intro="Cinco líneas de atención para el cuidado de tu salud respiratoria, alérgica, infecciosa y del sueño." />
-      <section className="mx-auto grid max-w-7xl gap-5 px-5 py-20 md:grid-cols-2">
-        {specialties.map((s) => (
-          <Link key={s.slug} to="/especialidades/$slug" params={{ slug: s.slug }} className="group rounded-3xl border border-border bg-card p-8 transition hover:shadow-soft">
-            <h2 className="text-2xl font-semibold text-primary">{s.name}</h2>
-            <p className="mt-2 font-medium text-accent">{s.tagline}</p>
-            <p className="mt-4 text-muted-foreground">{s.description}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">Ver servicios <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-          </Link>
-        ))}
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-20 md:grid-cols-2 lg:grid-cols-3">
+        {specialties.map((s) => <SpecialtyCard key={s.slug} s={s} />)}
       </section>
       <CtaBand />
     </>
