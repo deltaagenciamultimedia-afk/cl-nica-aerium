@@ -2,8 +2,8 @@
 // deben validarse antes de publicar como datos oficiales de Aerium.
 export const contact = {
   address: "Piedra de Bolívar, Diagonal 30 No. 30B-24, Cartagena de Indias, Bolívar",
-  phones: ["313 300 3521"],
-  whatsapp: "573133003521",
+  phones: ["301 510 2176", "300 910 9854"],
+  whatsapp: "573015102176",
   email: "citas2@clinialergias.com",
   hours: "Lunes a viernes: 8:00 a. m. – 12:00 m. y 1:00 p. m. – 4:00 p. m.",
 };

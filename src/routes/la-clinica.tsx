@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import { Reveal } from "@/components/Motion";
 import { CtaBand, PageHero } from "@/components/SiteChrome";
 
 export const Route = createFileRoute("/la-clinica")({
@@ -43,11 +42,11 @@ function LaClinica() {
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-primary">Atención segura, humanizada y basada en la mejor evidencia científica.</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">Con un enfoque en prevención, diagnóstico oportuno y tratamiento personalizado.</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3 lg:grid-cols-5">
-          {approach.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 90} className="rounded-3xl border border-border bg-card p-6">
+          {approach.map(([t, d]) => (
+            <div key={t} className="rounded-3xl border border-border bg-card p-6">
               <h3 className="font-semibold text-primary">{t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
@@ -58,11 +57,11 @@ function LaClinica() {
           <p className="mt-4 max-w-2xl text-muted-foreground">Según las necesidades del paciente y/o asegurador: consultas, pruebas diagnósticas y seguimiento especializado.</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {packages.map(([t, d], i) => (
-              <Reveal key={t} delay={i * 120} dir="zoom" className="rounded-3xl bg-card p-8 shadow-soft">
+              <div key={t} className="rounded-3xl bg-card p-8 shadow-soft">
                 <span className="font-display text-4xl font-semibold text-accent">0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold text-primary">{t}</h3>
                 <p className="mt-2 text-muted-foreground">{d}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
