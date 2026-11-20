@@ -9,3 +9,5 @@
 - [x] Integrate the provided Google Flow video into the homepage with Aerium styling and both existing calls to action.
 - [x] Add scroll-linked motion and cursor response on the video’s virus particles.
 - [x] Verify video playback, interactions, navigation, mobile layout, and reduced motion.
+- [x] Apply consistent scroll entrances to every page, including the video cover, with browser-compatible motion.
+- [x] Verify all pages, navigation, mobile layout, and live reduced-motion changes.

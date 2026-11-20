@@ -31,6 +31,6 @@ use the editor.
 
 - Specialty content and contact data live in src/lib/site.ts; pages read from it so copy changes happen in one place.
 - Opening sections reserve space for the shared fixed transparent header so navigation integrates with each hero without covering its content.
-- Scroll motion uses explicit data-reveal targets and one shared route-aware observer; avoid nested targets and respect reduced-motion changes so content stays accessible.
+- Scroll entrances use explicit data-reveal targets and one shared IntersectionObserver with Web Animations, plus child-list observation for route content; never mutate React-owned attributes, avoid nested targets, and cancel animations on reduced motion or keyboard focus so hydration and controls stay reliable.
 - Clinic copy lives in src/lib/site.ts and ClinicOverview renders it on the homepage and the legacy clinic page so their content stays consistent.
 - Homepage video motion stays in InteractiveVideoHero with tracked clip particles and pure helpers in hero-motion; initialize browser work after hydration, pause offscreen, and show the poster under reduced motion to keep SSR safe and motion accessible.

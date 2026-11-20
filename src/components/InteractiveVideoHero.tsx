@@ -191,14 +191,14 @@ export function InteractiveVideoHero() {
       <div className="video-hero-wash" aria-hidden="true" />
       <div className="video-hero-content mx-auto w-full max-w-7xl px-5">
         <div className="video-hero-copy">
-          <p className="hero-brand-name font-display font-medium text-primary">Aerium Medical Center</p>
-          <h1 id="hero-title" className="mt-5 font-semibold text-primary">
+          <p data-reveal className="hero-brand-name font-display font-medium text-primary">Aerium Medical Center</p>
+          <h1 data-reveal id="hero-title" className="mt-5 font-semibold text-primary">
             Especialistas en lo que más importa: <span className="text-accent">tu salud.</span>
           </h1>
-          <p className="hero-description mt-6 max-w-lg text-foreground/80">
+          <p data-reveal className="hero-description mt-6 max-w-lg text-foreground/80">
             Atención especializada, integral y de alta calidad para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño.
           </p>
-          <div className="hero-actions mt-8 flex flex-wrap gap-3">
+          <div data-reveal className="hero-actions mt-8 flex flex-wrap gap-3">
             <CtaButton />
             <Button asChild variant="outline" className="interactive-link h-auto rounded-full border-primary/25 bg-background/70 px-6 py-3 text-sm font-semibold text-primary backdrop-blur-sm hover:bg-secondary hover:text-primary">
               <Link to="/especialidades">Ver especialidades <ArrowRight className="h-4 w-4" /></Link>
