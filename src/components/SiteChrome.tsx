@@ -1,8 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, MessageCircle, ChevronDown } from "lucide-react";
 import logo from "@/assets/logo-aerium.png.asset.json";
-import { contact, whatsappLink } from "@/lib/site";
+import { contact, specialties, whatsappLink } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 
 const nav = [
@@ -74,11 +74,31 @@ export function Header() {
           <img src={logo.url} alt="Aerium Medical Center" width={1416} height={709} className="h-14 w-auto" />
         </Link>
         <nav aria-label="Menú principal" className="hidden items-center gap-6 md:flex lg:gap-8">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="nav-link text-sm font-medium text-foreground/80" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
-              {n.label}
-            </Link>
-          ))}
+          {nav.map((n) =>
+            n.to === "/especialidades" ? (
+              <div key={n.to} className="group relative">
+                <Link to={n.to} className="nav-link flex items-center gap-1 text-sm font-medium text-foreground/80" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
+                  {n.label}
+                  <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" />
+                </Link>
+                <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <ul className="rounded-2xl border border-border bg-card p-2 shadow-soft">
+                    {specialties.map((s) => (
+                      <li key={s.slug}>
+                        <Link to="/especialidades/$slug" params={{ slug: s.slug }} className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary">
+                          {s.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="nav-link text-sm font-medium text-foreground/80" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
+                {n.label}
+              </Link>
+            ),
+          )}
           <CtaButton />
         </nav>
         <Button variant="ghost" size="icon" className="rounded-full text-primary md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} aria-controls="mobile-navigation">
@@ -88,9 +108,20 @@ export function Header() {
       {open && (
         <nav id="mobile-navigation" aria-label="Menú móvil" className="mobile-navigation flex max-h-[calc(100dvh-5rem)] flex-col gap-2 overflow-y-auto px-5 pb-6 pt-2 md:hidden">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} onClick={() => setOpen(false)} className="nav-link w-fit py-3 font-medium" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
-              {n.label}
-            </Link>
+            <div key={n.to} className="flex flex-col gap-1">
+              <Link to={n.to} activeOptions={{ exact: n.to === "/" }} onClick={() => setOpen(false)} className="nav-link w-fit py-3 font-medium" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
+                {n.label}
+              </Link>
+              {n.to === "/especialidades" && (
+                <div className="ml-4 flex flex-col gap-1 border-l border-border pl-4">
+                  {specialties.map((s) => (
+                    <Link key={s.slug} to="/especialidades/$slug" params={{ slug: s.slug }} onClick={() => setOpen(false)} className="py-1.5 text-sm text-foreground/70 hover:text-accent">
+                      {s.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
           <CtaButton onClick={() => setOpen(false)} />
         </nav>

@@ -207,15 +207,21 @@
 .mobile-navigation { animation: menu-enter 220ms ease both; }
 @keyframes menu-enter { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0; } }
 
-.reveal {
-  opacity: 0;
-  translate: 0 24px;
-  transition: opacity 650ms ease, translate 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 250ms ease, box-shadow 250ms ease, border-color 200ms ease, color 200ms ease;
+/* Scroll-reveal: pure CSS scroll-driven animation, no DOM mutation from JS,
+   so SSR hydration never mismatches. Unsupported browsers simply show content. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main [data-reveal], footer [data-reveal] {
+      animation: reveal-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }
-.reveal[data-reveal-step="1"] { transition-delay: 70ms, 70ms, 0ms, 0ms, 0ms, 0ms; }
-.reveal[data-reveal-step="2"] { transition-delay: 140ms, 140ms, 0ms, 0ms, 0ms, 0ms; }
-.reveal[data-reveal-step="3"] { transition-delay: 210ms, 210ms, 0ms, 0ms, 0ms, 0ms; }
-.reveal.reveal-in { opacity: 1; translate: 0; }
+@keyframes reveal-enter {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0; }
+}
 .interactive-cta, .interactive-link, .interactive-card, .specialty-card, .whatsapp-button {
   transition: transform 250ms ease, box-shadow 250ms ease, border-color 200ms ease, color 200ms ease, background-color 200ms ease;
 }
@@ -236,7 +242,7 @@
 .specialty-choice:active { transform: scale(0.97); }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; translate: none; transition: none; }
+  main [data-reveal], footer [data-reveal] { animation: none; }
   .site-header, .nav-link, .nav-link::after, .site-logo, .interactive-cta, .interactive-link, .interactive-link svg, .interactive-card, .interactive-card > svg, .specialty-card, .specialty-card img, .specialty-card svg, .pillar-icon, .whatsapp-button, .specialty-choice { transition: none; }
   .mobile-navigation { animation: none; }
   .interactive-cta:hover, .interactive-cta:active, .interactive-card:hover, .specialty-card:hover, .specialty-card:hover img, .specialty-card:hover svg, .interactive-link:hover svg, .interactive-card:hover > svg, .pillar-item:hover .pillar-icon, .site-logo:hover, .whatsapp-button:hover, .whatsapp-button:active, .specialty-choice:active { transform: none; }

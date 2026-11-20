@@ -20,7 +20,7 @@ export const Route = createFileRoute("/especialidades/")({
 function Especialidades() {
   return (
     <>
-      <PageHero eyebrow="Especialidades" title="Portafolio de servicios" intro="Cinco líneas de atención para el cuidado de tu salud respiratoria, alérgica, infecciosa y del sueño." />
+      <PageHero eyebrow="Especialidades" title="Nuestras especialidades" intro="Cinco líneas de atención para el cuidado de tu salud respiratoria, alérgica, infecciosa y del sueño." />
       <section className="mx-auto grid max-w-7xl gap-6 px-5 py-20 md:grid-cols-2 lg:grid-cols-3">
         {specialties.map((s) => <SpecialtyCard key={s.slug} s={s} />)}
       </section>
