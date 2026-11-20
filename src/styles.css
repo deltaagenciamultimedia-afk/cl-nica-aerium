@@ -244,6 +244,7 @@
 .video-hero-media { position: absolute; inset: -6% 0; z-index: -3; transform: scale(1.035); will-change: transform; }
 .video-hero-video, .video-hero-poster { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .video-hero-video.is-unavailable { visibility: hidden; }
+.video-hero-background-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .video-hero-reaction { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .video-hero-wash { position: absolute; inset: 0; z-index: -2; background: var(--hero-wash); pointer-events: none; }
 .video-hero-wash::before { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: var(--hero-header-wash); }
