@@ -12,5 +12,3 @@
 - [x] Apply consistent scroll entrances to every page, including the video cover, with browser-compatible motion.
 - [x] Verify all pages, navigation, mobile layout, and live reduced-motion changes.
 - [x] Replace the site logo and favicon with the newest transparent PNG upload.
-- [x] Create an Aerium stethoscope with a scroll-drawn cable across every page, ending at the footer appointment button.
-- [x] Verify the full cable journey, appointment destination, mobile layout, and reduced motion.
