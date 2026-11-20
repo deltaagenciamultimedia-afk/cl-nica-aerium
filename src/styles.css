@@ -118,6 +118,56 @@
   --hero-header-wash: linear-gradient(180deg, oklch(0.98 0.015 210 / 0.95), oklch(0.98 0.015 210 / 0.45) 65%, transparent);
   --hero-bottom-wash: linear-gradient(0deg, var(--background), transparent);
   --hero-mobile-wash: linear-gradient(0deg, var(--background) 0%, oklch(0.99 0.004 220 / 0.98) 28%, oklch(0.99 0.004 220 / 0.92) 48%, oklch(0.99 0.004 220 / 0.28) 66%, transparent 82%);
+  --stethoscope-metal: oklch(0.66 0.035 225);
+  --stethoscope-shine: oklch(0.98 0.012 215);
+  --stethoscope-shadow: oklch(0.3 0.09 263 / 0.17);
+}
+
+.dark {
+  --stethoscope-metal: oklch(0.7 0.035 225);
+  --stethoscope-shine: oklch(0.94 0.018 215);
+  --stethoscope-shadow: oklch(0.13 0.04 263 / 0.35);
+}
+
+/* A full-document instrument: SVG stays on the edge, above bands but below navigation. */
+body { position: relative; }
+.scroll-stethoscope {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout style;
+}
+.stethoscope-stop-primary { stop-color: var(--primary); }
+.stethoscope-stop-accent { stop-color: var(--accent); }
+.stethoscope-stop-metal { stop-color: var(--stethoscope-metal); }
+.stethoscope-stop-shine { stop-color: var(--stethoscope-shine); }
+.stethoscope-cable, .stethoscope-cable-highlight, .stethoscope-tubing,
+.stethoscope-metal, .stethoscope-ear-tips, .stethoscope-spring,
+.stethoscope-head-highlight {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stethoscope-cable { stroke-width: 5; filter: drop-shadow(0 2px 2px var(--stethoscope-shadow)); }
+.stethoscope-cable-highlight { stroke: var(--stethoscope-shine); stroke-width: 1; opacity: 0.32; }
+.stethoscope-tubing { stroke-width: 10; filter: drop-shadow(0 3px 3px var(--stethoscope-shadow)); }
+.stethoscope-metal { stroke-width: 6; }
+.stethoscope-ear-tips { stroke: var(--primary); stroke-width: 11; }
+.stethoscope-spring { stroke-width: 3; }
+.stethoscope-head-highlight { stroke: var(--stethoscope-shine); stroke-width: 1.4; opacity: 0.6; }
+.stethoscope-travel-tip { fill: var(--accent); stroke: var(--stethoscope-shine); stroke-width: 1.5; opacity: 0; }
+.stethoscope-terminal { opacity: 0; }
+.stethoscope-diaphragm-rim { stroke: var(--stethoscope-metal); stroke-width: 1; }
+.stethoscope-diaphragm { fill: var(--primary); }
+.stethoscope-diaphragm-shine { fill: var(--accent); opacity: 0.55; }
+.footer-appointment { padding-bottom: 18px; }
+@media (max-width: 767px) {
+  .stethoscope-cable { stroke-width: 3.5; }
+  .stethoscope-cable-highlight { stroke-width: 0.8; }
+  .footer-contact { padding-right: 12px; }
 }
 
 @layer base {

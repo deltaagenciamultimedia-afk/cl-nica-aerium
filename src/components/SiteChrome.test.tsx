@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { contact } from "@/lib/site";
-import { CtaButton, Header } from "./SiteChrome";
+import { CtaButton, Footer, Header } from "./SiteChrome";
 
 vi.mock("@tanstack/react-router", () => ({
   useRouterState: () => "/",
@@ -34,6 +34,12 @@ describe("Appointment button destinations", () => {
 
   it("keeps other appointment buttons pointed at the appointment page", () => {
     render(<CtaButton />);
+    const link = screen.getByRole<HTMLAnchorElement>("link", { name: "Solicitar cita médica" });
+    expect(new URL(link.href).pathname).toBe("/agenda");
+  });
+
+  it("ends the footer journey at a working appointment-page link", () => {
+    render(<Footer />);
     const link = screen.getByRole<HTMLAnchorElement>("link", { name: "Solicitar cita médica" });
     expect(new URL(link.href).pathname).toBe("/agenda");
   });

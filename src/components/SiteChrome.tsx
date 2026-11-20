@@ -130,7 +130,7 @@ export function Header() {
   );
 }
 
-export function CtaButton({ variant = "solid", destination = "agenda", onClick }: { variant?: "solid" | "light"; destination?: "agenda" | "whatsapp"; onClick?: () => void }) {
+export function CtaButton({ variant = "solid", destination = "agenda", onClick, cableDestination = false }: { variant?: "solid" | "light"; destination?: "agenda" | "whatsapp"; onClick?: () => void; cableDestination?: boolean }) {
   const cls =
     variant === "light"
       ? "bg-card text-primary hover:bg-secondary"
@@ -140,7 +140,7 @@ export function CtaButton({ variant = "solid", destination = "agenda", onClick }
       {destination === "whatsapp" ? (
         <a href={whatsappLink("Hola, vengo de la web de Aerium Medical Center. Quiero solicitar una cita médica.")} target="_blank" rel="noopener noreferrer" onClick={onClick}>Solicitar cita médica</a>
       ) : (
-        <Link to="/agenda" onClick={onClick}>Solicitar cita médica</Link>
+        <Link to="/agenda" onClick={onClick} data-cable-destination={cableDestination ? "" : undefined}>Solicitar cita médica</Link>
       )}
     </Button>
   );
@@ -186,11 +186,14 @@ export function Footer() {
             <Link key={n.to} to={n.to} className="block text-foreground/80 hover:text-accent">{n.label}</Link>
           ))}
         </div>
-        <div data-reveal className="space-y-3 text-sm text-foreground/80">
-          <p className="eyebrow mb-3">Contacto</p>
-          <p className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-accent" />{contact.address}</p>
-          <p className="flex gap-2"><Phone className="h-4 w-4 text-accent" />{contact.phones.join(" · ")}</p>
-          <p className="flex gap-2"><Mail className="h-4 w-4 text-accent" />{contact.email}</p>
+        <div className="footer-contact space-y-3 text-sm text-foreground/80">
+          <p data-reveal className="eyebrow mb-3">Contacto</p>
+          <p data-reveal className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-accent" />{contact.address}</p>
+          <p data-reveal className="flex gap-2"><Phone className="h-4 w-4 text-accent" />{contact.phones.join(" · ")}</p>
+          <p data-reveal className="flex gap-2"><Mail className="h-4 w-4 text-accent" />{contact.email}</p>
+          <div className="footer-appointment pt-3">
+            <CtaButton cableDestination />
+          </div>
         </div>
       </div>
       <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Aerium Medical Center</p>
