@@ -111,6 +111,9 @@
   --gradient-brand: linear-gradient(120deg, oklch(0.3 0.13 263), oklch(0.45 0.14 245) 45%, oklch(0.62 0.11 195));
   --gradient-soft: linear-gradient(180deg, oklch(0.96 0.03 200), oklch(0.99 0.004 220));
   --shadow-soft: 0 20px 50px -24px oklch(0.32 0.13 263 / 0.35);
+  --header-surface: oklch(0.96 0.03 200 / 0.94);
+  --shadow-header: 0 12px 32px -24px oklch(0.32 0.13 263 / 0.25);
+  --shadow-interactive: 0 22px 44px -24px oklch(0.32 0.13 263 / 0.3);
 }
 
 @layer base {
@@ -140,9 +143,74 @@
   color: var(--color-accent);
 }
 
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.reveal.reveal-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+.site-header {
+  background: transparent;
+  transition: background-color 250ms ease, box-shadow 250ms ease;
+}
+.site-header.is-scrolled, .site-header.is-open {
+  background: var(--header-surface);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-header);
+}
+.scroll-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-image: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.nav-link { position: relative; transition: color 200ms ease; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.nav-link:hover, .nav-link:focus-visible { color: var(--accent); }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link.is-active::after { transform: scaleX(1); }
+.mobile-navigation { animation: menu-enter 220ms ease both; }
+@keyframes menu-enter { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0; } }
+
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 650ms ease, translate 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 250ms ease, box-shadow 250ms ease, border-color 200ms ease, color 200ms ease;
+}
+.reveal[data-reveal-step="1"] { transition-delay: 70ms, 70ms, 0ms, 0ms, 0ms, 0ms; }
+.reveal[data-reveal-step="2"] { transition-delay: 140ms, 140ms, 0ms, 0ms, 0ms, 0ms; }
+.reveal[data-reveal-step="3"] { transition-delay: 210ms, 210ms, 0ms, 0ms, 0ms, 0ms; }
+.reveal.reveal-in { opacity: 1; translate: 0; }
+.interactive-cta, .interactive-link, .interactive-card, .specialty-card, .whatsapp-button {
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+.interactive-link svg, .interactive-card > svg, .pillar-icon, .site-logo {
+  transition: transform 250ms ease, color 200ms ease;
+}
+.interactive-card:focus-visible, .specialty-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (hover: hover) {
+  .interactive-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-interactive); }
+  .interactive-link:hover svg { transform: translateX(4px); }
+  .interactive-card:hover, .specialty-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-interactive); }
+  .interactive-card:hover > svg, .pillar-item:hover .pillar-icon { transform: translateY(-3px) rotate(-4deg); }
+  .site-logo:hover { transform: translateY(-1px); }
+  .whatsapp-button:hover { transform: scale(1.06); }
+}
+.interactive-cta:active, .whatsapp-button:active { transform: scale(0.98); }
+.specialty-choice { white-space: normal; height: auto; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.specialty-choice:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; transition: none; }
+  .site-header, .nav-link, .nav-link::after, .site-logo, .interactive-cta, .interactive-link, .interactive-link svg, .interactive-card, .interactive-card > svg, .specialty-card, .specialty-card img, .specialty-card svg, .pillar-icon, .whatsapp-button, .specialty-choice { transition: none; }
+  .mobile-navigation { animation: none; }
+  .interactive-cta:hover, .interactive-cta:active, .interactive-card:hover, .specialty-card:hover, .specialty-card:hover img, .specialty-card:hover svg, .interactive-link:hover svg, .interactive-card:hover > svg, .pillar-item:hover .pillar-icon, .site-logo:hover, .whatsapp-button:hover, .whatsapp-button:active, .specialty-choice:active { transform: none; }
+}
 
 @layer base {
   .dark { color-scheme: dark; }

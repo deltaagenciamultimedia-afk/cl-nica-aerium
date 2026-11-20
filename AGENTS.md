@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Specialty content and contact data live in src/lib/site.ts; pages read from it so copy changes happen in one place.
+- Opening sections reserve space for the shared fixed transparent header so navigation integrates with each hero without covering its content.
+- Scroll motion uses explicit data-reveal targets and one shared route-aware observer; avoid nested targets and respect reduced-motion changes so content stays accessible.

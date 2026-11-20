@@ -19,7 +19,7 @@ export function SpecialtyCard({ s }: { s: Specialty }) {
   const v = visuals[s.slug];
   const Icon = v?.icon ?? ShieldCheck;
   return (
-    <Link to="/especialidades/$slug" params={{ slug: s.slug }} className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition hover:-translate-y-1 hover:shadow-soft">
+    <Link data-reveal to="/especialidades/$slug" params={{ slug: s.slug }} className="specialty-card group flex flex-col overflow-hidden rounded-3xl border border-border bg-card">
       {v && (
         <div className="aspect-[4/3] overflow-hidden">
           <img src={v.img} alt={s.name} width={1024} height={768} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
