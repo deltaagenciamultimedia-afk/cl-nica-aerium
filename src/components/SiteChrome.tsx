@@ -71,7 +71,7 @@ export function Header() {
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         <Link to="/" onClick={() => setOpen(false)} aria-label="Aerium Medical Center, inicio" className="site-logo">
-          <img src={logo.url} alt="Aerium Medical Center" width={1416} height={709} className="h-14 w-auto" />
+          <img src={logo.url} alt="Aerium Medical Center" width={1416} height={710} className="h-14 w-auto" />
         </Link>
         <nav aria-label="Menú principal" className="hidden items-center gap-6 md:flex lg:gap-8">
           {nav.map((n) =>
@@ -177,7 +177,7 @@ export function Footer() {
     <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3">
         <div data-reveal>
-          <img src={logo.url} alt="Aerium Medical Center" width={1416} height={709} className="h-16 w-auto" />
+          <img src={logo.url} alt="Aerium Medical Center" width={1416} height={710} className="h-16 w-auto" />
           <p className="mt-4 text-sm text-muted-foreground">Especialistas en lo que más importa: tu salud.</p>
         </div>
         <div data-reveal className="space-y-2 text-sm">

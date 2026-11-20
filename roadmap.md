@@ -11,3 +11,4 @@
 - [x] Verify video playback, interactions, navigation, mobile layout, and reduced motion.
 - [x] Apply consistent scroll entrances to every page, including the video cover, with browser-compatible motion.
 - [x] Verify all pages, navigation, mobile layout, and live reduced-motion changes.
+- [x] Replace the site logo and favicon with the newest transparent PNG upload.
