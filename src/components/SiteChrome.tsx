@@ -127,7 +127,7 @@ export function CtaBand() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-20">
       <div data-reveal className="bg-brand flex flex-col items-start justify-between gap-6 rounded-3xl p-10 text-primary-foreground md:flex-row md:items-center md:p-14">
-        <div data-reveal>
+        <div>
           <h2 className="text-3xl font-semibold">Cuidamos tu salud en cada etapa de la vida.</h2>
           <p className="mt-2 opacity-85">Solicita tu cita y nuestro equipo te confirmará por el canal que prefieras.</p>
         </div>
@@ -141,7 +141,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3">
-        <div>
+        <div data-reveal>
           <img src={logo.url} alt="Aerium Medical Center" className="h-16 w-auto" />
           <p className="mt-4 text-sm text-muted-foreground">Especialistas en lo que más importa: tu salud.</p>
         </div>

@@ -10,6 +10,8 @@ export const Route = createFileRoute("/especialidades/")({
       { name: "description", content: "Alergología, Infectología, Pruebas Respiratorias, Estudios de Sueño y Consultas por Especialistas." },
       { property: "og:title", content: "Especialidades | Aerium Medical Center" },
       { property: "og:description", content: "Conoce el portafolio de servicios de Aerium Medical Center." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Especialidades,

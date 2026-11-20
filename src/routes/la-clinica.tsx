@@ -9,6 +9,8 @@ export const Route = createFileRoute("/la-clinica")({
       { name: "description", content: "Quiénes somos, nuestro enfoque y paquetes de atención a la medida en Aerium Medical Center." },
       { property: "og:title", content: "La Clínica | Aerium Medical Center" },
       { property: "og:description", content: "Atención segura, humanizada y basada en la mejor evidencia científica." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: LaClinica,
@@ -38,12 +40,12 @@ function LaClinica() {
     <>
       <PageHero eyebrow="La Clínica" title="Quiénes somos" intro="En Aerium Medical Center ofrecemos una atención especializada, integral y de alta calidad, con un equipo multidisciplinario y tecnología diagnóstica avanzada para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño." />
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <p className="eyebrow">Nuestro enfoque</p>
-        <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-primary">Atención segura, humanizada y basada en la mejor evidencia científica.</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">Con un enfoque en prevención, diagnóstico oportuno y tratamiento personalizado.</p>
+        <p data-reveal className="eyebrow">Nuestro enfoque</p>
+        <h2 data-reveal className="mt-3 max-w-3xl text-3xl font-semibold text-primary">Atención segura, humanizada y basada en la mejor evidencia científica.</h2>
+        <p data-reveal className="mt-4 max-w-2xl text-muted-foreground">Con un enfoque en prevención, diagnóstico oportuno y tratamiento personalizado.</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3 lg:grid-cols-5">
           {approach.map(([t, d]) => (
-            <div key={t} className="rounded-3xl border border-border bg-card p-6">
+            <div data-reveal key={t} className="interactive-card rounded-3xl border border-border bg-card p-6">
               <h3 className="font-semibold text-primary">{t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{d}</p>
             </div>
@@ -52,12 +54,12 @@ function LaClinica() {
       </section>
       <section className="bg-soft">
         <div className="mx-auto max-w-7xl px-5 py-20">
-          <p className="eyebrow">Soluciones a tu medida</p>
-          <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-primary">Paquetes de atención personalizados</h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">Según las necesidades del paciente y/o asegurador: consultas, pruebas diagnósticas y seguimiento especializado.</p>
+          <p data-reveal className="eyebrow">Soluciones a tu medida</p>
+          <h2 data-reveal className="mt-3 max-w-3xl text-3xl font-semibold text-primary">Paquetes de atención personalizados</h2>
+          <p data-reveal className="mt-4 max-w-2xl text-muted-foreground">Según las necesidades del paciente y/o asegurador: consultas, pruebas diagnósticas y seguimiento especializado.</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {packages.map(([t, d], i) => (
-              <div key={t} className="rounded-3xl bg-card p-8 shadow-soft">
+              <div data-reveal key={t} className="interactive-card rounded-3xl bg-card p-8 shadow-soft">
                 <span className="font-display text-4xl font-semibold text-accent">0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold text-primary">{t}</h3>
                 <p className="mt-2 text-muted-foreground">{d}</p>
@@ -67,10 +69,10 @@ function LaClinica() {
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <p className="eyebrow">¿Por qué elegir Aerium Medical Center?</p>
+        <p data-reveal className="eyebrow">¿Por qué elegir Aerium Medical Center?</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {why.map((w) => (
-            <li key={w} className="flex items-center gap-3 text-lg text-primary">
+            <li data-reveal key={w} className="flex items-center gap-3 text-lg text-primary">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-accent"><Check className="h-4 w-4" /></span>{w}
             </li>
           ))}
