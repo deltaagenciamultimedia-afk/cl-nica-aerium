@@ -15,7 +15,7 @@ export function ClinicOverview() {
             <p data-reveal className="mt-5 text-lg text-muted-foreground">{clinic.about}</p>
             <p data-reveal className="mt-4 border-l-2 border-accent pl-4 text-sm font-medium text-primary">{clinic.prevention}</p>
           </div>
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-soft md:p-8">
+          <div className="glow-brand rounded-3xl border border-border bg-card p-6 shadow-soft md:p-8">
             <h3 data-reveal className="font-display text-lg font-semibold text-primary">Nuestro enfoque</h3>
             <ul className="mt-5 space-y-5">
               {clinic.approach.map(({ title, detail }, index) => {

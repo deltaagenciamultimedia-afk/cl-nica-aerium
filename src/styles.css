@@ -134,6 +134,36 @@
 @utility bg-brand { background-image: var(--gradient-brand); }
 @utility bg-soft { background-image: var(--gradient-soft); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility glow-brand {
+  position: relative;
+  transition: box-shadow 350ms ease, translate 350ms ease;
+}
+@media (hover: hover) {
+  .glow-brand::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    z-index: -1;
+    border-radius: 2.5rem;
+    background-image: var(--gradient-brand);
+    opacity: 0;
+    filter: blur(16px);
+    transition: opacity 350ms ease;
+    padding: 16px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  .glow-brand:hover {
+    translate: 0 -3px;
+    box-shadow: 0 18px 40px -18px oklch(0.3 0.13 263 / 35%);
+  }
+  .glow-brand:hover::before { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-brand, .glow-brand::before { transition: none; }
+}
 @utility eyebrow {
   font-family: var(--font-display);
   font-size: 0.75rem;
