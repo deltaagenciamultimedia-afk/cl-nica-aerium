@@ -1,9 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import hero from "@/assets/clinica-hero.jpg";
-import { CtaBand, CtaButton } from "@/components/SiteChrome";
-import { Button } from "@/components/ui/button";
+import { createFileRoute } from "@tanstack/react-router";
+import { CtaBand } from "@/components/SiteChrome";
 import { ClinicOverview } from "@/components/ClinicOverview";
+import { InteractiveVideoHero } from "@/components/InteractiveVideoHero";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,26 +20,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="page-hero bg-soft">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-36 md:grid-cols-2 md:pb-24 md:pt-44">
-          <div>
-            <p data-reveal className="eyebrow">Aerium Medical Center</p>
-            <h1 data-reveal className="mt-5 text-4xl font-semibold leading-tight text-primary md:text-6xl">
-              Especialistas en lo que más importa: <span className="text-accent">tu salud.</span>
-            </h1>
-            <p data-reveal className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Atención especializada, integral y de alta calidad para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño.
-            </p>
-            <div data-reveal className="mt-8 flex flex-wrap gap-4">
-              <CtaButton />
-              <Button asChild variant="outline" className="interactive-link h-auto rounded-full border-primary/20 bg-transparent px-6 py-3 text-sm font-semibold text-primary hover:bg-secondary hover:text-primary">
-                <Link to="/especialidades">Ver especialidades <ArrowRight className="h-4 w-4" /></Link>
-              </Button>
-            </div>
-          </div>
-          <img data-reveal src={hero} alt="Especialista de Aerium atendiendo a una paciente" width={1600} height={1008} className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
-        </div>
-      </section>
+      <InteractiveVideoHero />
 
       <ClinicOverview />
 

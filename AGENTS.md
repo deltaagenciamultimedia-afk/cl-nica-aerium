@@ -33,3 +33,4 @@ use the editor.
 - Opening sections reserve space for the shared fixed transparent header so navigation integrates with each hero without covering its content.
 - Scroll motion uses explicit data-reveal targets and one shared route-aware observer; avoid nested targets and respect reduced-motion changes so content stays accessible.
 - Clinic copy lives in src/lib/site.ts and ClinicOverview renders it on the homepage and the legacy clinic page so their content stays consistent.
+- Homepage video motion stays in InteractiveVideoHero with tracked clip particles and pure helpers in hero-motion; initialize browser work after hydration, pause offscreen, and show the poster under reduced motion to keep SSR safe and motion accessible.

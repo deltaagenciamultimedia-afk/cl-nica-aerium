@@ -6,3 +6,6 @@
 - [x] Replace the site logo and favicon with the uploaded transparent PNG.
 - [x] Integrate a compact clinic overview directly below the homepage cover.
 - [x] Verify the updated homepage and navigation on desktop and mobile.
+- [x] Integrate the provided Google Flow video into the homepage with Aerium styling and both existing calls to action.
+- [x] Add scroll-linked motion and cursor response on the video’s virus particles.
+- [x] Verify video playback, interactions, navigation, mobile layout, and reduced motion.
