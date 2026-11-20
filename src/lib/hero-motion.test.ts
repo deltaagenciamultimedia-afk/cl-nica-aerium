@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverGeometry, cursorInfluence, elementReaction, elementsAtTime, elementScrollOffset, particlesAtTime, scrollMotion, shouldPlayHeroVideo } from "./hero-motion";
+import { coverGeometry, cursorInfluence, particlesAtTime, scrollMotion, shouldPlayHeroVideo } from "./hero-motion";
 
 describe("Homepage video motion", () => {
   it("responds on a virus and not outside its surrounding area", () => {
@@ -38,33 +38,5 @@ describe("Homepage video motion", () => {
     expect(shouldPlayHeroVideo(false, false, false, false)).toBe(false);
     expect(shouldPlayHeroVideo(false, false, true, true)).toBe(false);
     expect(shouldPlayHeroVideo(false, true, true, false)).toBe(false);
-  });
-
-  it.each(["virus", "leaf", "sphere"])("reacts to the cursor on each floating %s, not just viruses", (kind) => {
-    const element = elementsAtTime(0).find((item) => item.kind === kind);
-    expect(element).toBeDefined();
-    if (!element) throw new Error(`Missing tracked ${kind}`);
-    expect(elementReaction(element, element.x, element.y, 0, true).influence).toBe(1);
-    expect(elementReaction(element, element.x, element.y, 0, true).scale).toBe(1.18);
-    expect(elementReaction(element, element.x + 1, element.y, 0, true).influence).toBe(0);
-    expect(elementReaction(element, element.x, element.y, 0, false).scale).toBe(1);
-  });
-
-  it("moves the surrounding elements downward separately from the woman and reverses on scroll up", () => {
-    expect(elementScrollOffset(0, 800)).toBe(0);
-    expect(elementScrollOffset(400, 800)).toBe(180);
-    expect(elementScrollOffset(800, 800)).toBeCloseTo(224);
-    expect(elementScrollOffset(-50, 800)).toBe(0);
-    const leaf = elementsAtTime(0).find((element) => element.kind === "leaf");
-    if (!leaf) throw new Error("Missing tracked leaf");
-    expect(elementReaction(leaf, 0, 0, 0.2, false).y).toBeCloseTo(leaf.y + 0.2);
-    expect(elementReaction(leaf, 0, 0, 0, false).y).toBe(leaf.y);
-  });
-
-  it("hits the displayed element position after scrolling, not its old video position", () => {
-    const sphere = elementsAtTime(0).find((element) => element.kind === "sphere");
-    if (!sphere) throw new Error("Missing tracked sphere");
-    expect(elementReaction(sphere, sphere.x, sphere.y + 0.25, 0.25, true).influence).toBe(1);
-    expect(elementReaction(sphere, sphere.x, sphere.y, 0.25, true).influence).toBe(0);
   });
 });

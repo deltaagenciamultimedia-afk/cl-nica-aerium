@@ -12,6 +12,3 @@
 - [x] Apply consistent scroll entrances to every page, including the video cover, with browser-compatible motion.
 - [x] Verify all pages, navigation, mobile layout, and live reduced-motion changes.
 - [x] Replace the site logo and favicon with the newest transparent PNG upload.
-- [x] Extend cursor reactions to every floating element around the woman in the video.
-- [x] Move the surrounding elements downward with page scrolling while preserving the woman and both appointment buttons.
-- [x] Verify cursor interaction, scrolling, mobile layout, and reduced motion.
