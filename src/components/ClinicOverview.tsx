@@ -19,7 +19,7 @@ export function ClinicOverview() {
             <h3 data-reveal className="font-display text-lg font-semibold text-primary">Nuestro enfoque</h3>
             <ul className="mt-5 space-y-5">
               {clinic.approach.map(({ title, detail }, index) => {
-                const Icon = approachIcons[index % approachIcons.length];
+                const Icon = approachIcons[index % approachIcons.length] ?? HeartHandshake;
                 return (
                   <li data-reveal key={title} className="flex gap-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-accent">
@@ -48,7 +48,7 @@ export function ClinicOverview() {
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {clinic.packages.map(({ title, detail }, index) => {
-              const Icon = packageIcons[index % packageIcons.length];
+              const Icon = packageIcons[index % packageIcons.length] ?? ShieldCheck;
               return (
                 <div data-reveal key={title} className="interactive-card rounded-2xl border border-border bg-card p-6">
                   <div className="flex items-center justify-between">
