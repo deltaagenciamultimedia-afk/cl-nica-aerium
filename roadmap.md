@@ -12,3 +12,6 @@
 - [x] Apply consistent scroll entrances to every page, including the video cover, with browser-compatible motion.
 - [x] Verify all pages, navigation, mobile layout, and live reduced-motion changes.
 - [x] Replace the site logo and favicon with the newest transparent PNG upload.
+- [x] Preserve the specialty when opening the appointment page from a specialty.
+- [x] Reduce empty space between page titles and content, especially on mobile Agenda and Contacto.
+- [x] Verify all specialty-to-appointment flows, direct visits, mobile spacing, and existing navigation.

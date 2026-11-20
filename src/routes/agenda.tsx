@@ -2,11 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Phone, Mail, MessageCircle, Clock } from "lucide-react";
 import { PageHero } from "@/components/SiteChrome";
-import { contact, whatsappLink } from "@/lib/site";
+import { contact, specialties, whatsappLink } from "@/lib/site";
+import { validateAppointmentSearch } from "@/lib/appointments";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/agenda")({
+  validateSearch: validateAppointmentSearch,
   head: () => ({
     meta: [
       { title: "Agenda tu cita | Aerium Medical Center" },
@@ -30,33 +32,40 @@ const opciones = [
 ];
 
 function Agenda() {
-  const [sel, setSel] = useState("No sé cuál necesito");
-  const [mensaje, setMensaje] = useState(
-    "Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita pero no sé con qué especialidad.",
-  );
+  const { especialidad } = Route.useSearch();
+  const specialty = specialties.find((item) => item.slug === especialidad);
+  const initialSelection = opciones.find((option) => option.toLowerCase() === specialty?.name.toLowerCase()) ?? "No sé cuál necesito";
+  return <AppointmentForm key={especialidad ?? "orientation"} initialSelection={initialSelection} />;
+}
+
+function appointmentMessage(option: string) {
+  return option === "No sé cuál necesito"
+    ? "Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita pero no sé con qué especialidad."
+    : `Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita de ${option.toLowerCase()}.`;
+}
+
+function AppointmentForm({ initialSelection }: { initialSelection: string }) {
+  const [sel, setSel] = useState(initialSelection);
+  const [mensaje, setMensaje] = useState(() => appointmentMessage(initialSelection));
   const elegir = (o: string) => {
     setSel(o);
-    setMensaje(
-      o === "No sé cuál necesito"
-        ? "Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita pero no sé con qué especialidad."
-        : `Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita de ${o.toLowerCase()}.`,
-    );
+    setMensaje(appointmentMessage(o));
   };
   const accion = sel === "No sé cuál necesito" ? "Pedir orientación" : `Agendar ${sel.toLowerCase()}`;
   return (
     <>
       <PageHero eyebrow="Agenda" title="Agenda tu cita." intro="Escríbenos por WhatsApp y te confirmamos fecha y hora." />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1.4fr_1fr]">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-8 md:gap-10 md:py-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <p data-reveal id="specialty-label" className="text-sm font-medium text-primary">¿Qué especialidad necesitas?</p>
-          <div data-reveal role="group" aria-labelledby="specialty-label" className="mt-4 flex flex-wrap gap-3">
+          <div data-reveal role="group" aria-labelledby="specialty-label" className="mt-4 flex flex-wrap gap-2.5">
             {opciones.map((o) => (
               <Button
                 key={o}
                 variant="outline"
                 onClick={() => elegir(o)}
                 aria-pressed={sel === o}
-                className={`specialty-choice gap-0 rounded-full border px-4 py-2.5 text-sm font-medium ${
+                className={`specialty-choice gap-0 rounded-full border px-3 py-2.5 text-sm font-medium md:px-4 ${
                   sel === o
                     ? "border-transparent bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
                     : "border-border bg-card text-foreground/80 hover:border-accent hover:bg-secondary hover:text-primary"
@@ -68,16 +77,16 @@ function Agenda() {
             ))}
           </div>
 
-          <label data-reveal htmlFor="appointment-message" className="eyebrow mt-12 block">Tu mensaje</label>
+          <label data-reveal htmlFor="appointment-message" className="eyebrow mt-8 block">Tu mensaje</label>
           <Textarea
             data-reveal
             id="appointment-message"
             value={mensaje}
             onChange={(e) => setMensaje(e.target.value)}
             rows={3}
-            className="mt-4 w-full max-w-lg rounded-r-xl border border-border border-l-2 border-l-accent bg-card px-4 py-3 text-foreground outline-none focus:ring-2 focus:ring-ring/30"
+            className="mt-3 w-full max-w-lg rounded-r-xl border border-border border-l-2 border-l-accent bg-card px-4 py-3 text-foreground outline-none focus:ring-2 focus:ring-ring/30"
           />
-          <div data-reveal className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div data-reveal className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button asChild className="interactive-cta interactive-link bg-brand h-auto max-w-full whitespace-normal rounded-full px-6 py-3 font-semibold text-primary-foreground shadow-soft hover:opacity-90">
               <a href={whatsappLink(mensaje)} target="_blank" rel="noreferrer">{accion} <ArrowRight className="h-4 w-4" /></a>
             </Button>

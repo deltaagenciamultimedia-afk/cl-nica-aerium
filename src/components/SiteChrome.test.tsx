@@ -6,7 +6,10 @@ import { CtaButton, Header } from "./SiteChrome";
 
 vi.mock("@tanstack/react-router", () => ({
   useRouterState: () => "/",
-  Link: ({ to, children, onClick }: { to: string; children: ReactNode; onClick?: () => void }) => <a href={to} onClick={onClick}>{children}</a>,
+  Link: ({ to, search, children, onClick }: { to: string; search?: Record<string, string>; children: ReactNode; onClick?: () => void }) => {
+    const query = new URLSearchParams(search).toString();
+    return <a href={`${to}${query ? `?${query}` : ""}`} onClick={onClick}>{children}</a>;
+  },
 }));
 
 afterEach(cleanup);
@@ -36,5 +39,13 @@ describe("Appointment button destinations", () => {
     render(<CtaButton />);
     const link = screen.getByRole<HTMLAnchorElement>("link", { name: "Solicitar cita médica" });
     expect(new URL(link.href).pathname).toBe("/agenda");
+    expect(new URL(link.href).search).toBe("");
+  });
+
+  it.each(["alergologia", "infectologia", "pruebas-respiratorias", "estudios-de-sueno", "consultas-por-especialistas"])("passes %s to the appointment page", (slug) => {
+    render(<CtaButton specialtySlug={slug} />);
+    const destination = new URL(screen.getByRole<HTMLAnchorElement>("link", { name: "Solicitar cita médica" }).href);
+    expect(destination.pathname).toBe("/agenda");
+    expect(destination.searchParams.get("especialidad")).toBe(slug);
   });
 });

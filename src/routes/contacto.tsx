@@ -28,7 +28,7 @@ function Contacto() {
   return (
     <>
       <PageHero eyebrow="Contacto" title="Estamos para atenderte" />
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-8 md:gap-10 md:py-12 lg:grid-cols-2">
         <div className="space-y-4">
           {items.map(({ icon: Icon, label, value }) => (
             <div data-reveal key={label} className="flex gap-4 rounded-2xl border border-border bg-card p-5">

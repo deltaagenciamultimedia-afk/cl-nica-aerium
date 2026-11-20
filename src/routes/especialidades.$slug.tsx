@@ -29,7 +29,7 @@ function Specialty() {
   return (
     <>
       <PageHero eyebrow="Especialidades" title={s.name} intro={s.tagline} />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[1.3fr_1fr]">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-8 md:gap-12 md:py-12 md:grid-cols-[1.3fr_1fr]">
         <div>
           <p data-reveal className="text-lg text-foreground/85">{s.description}</p>
           <h2 data-reveal className="mt-12 text-2xl font-semibold text-primary">{s.servicesTitle}</h2>
@@ -50,7 +50,7 @@ function Specialty() {
             ))}
           </ul>
           <p data-reveal className="mt-8 border-t border-border pt-6 font-display font-medium text-primary">{s.closing}</p>
-          <div data-reveal className="mt-6"><CtaButton /></div>
+          <div data-reveal className="mt-6"><CtaButton specialtySlug={s.slug} /></div>
         </aside>
       </section>
     </>

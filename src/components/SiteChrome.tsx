@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, Mail, MapPin, MessageCircle, ChevronDown } from "lucide-react";
 import logo from "@/assets/logo-aerium.png.asset.json";
 import { contact, specialties, whatsappLink } from "@/lib/site";
+import { validateAppointmentSearch } from "@/lib/appointments";
 import { Button } from "@/components/ui/button";
 
 const nav = [
@@ -130,7 +131,7 @@ export function Header() {
   );
 }
 
-export function CtaButton({ variant = "solid", destination = "agenda", onClick }: { variant?: "solid" | "light"; destination?: "agenda" | "whatsapp"; onClick?: () => void }) {
+export function CtaButton({ variant = "solid", destination = "agenda", specialtySlug, onClick }: { variant?: "solid" | "light"; destination?: "agenda" | "whatsapp"; specialtySlug?: string; onClick?: () => void }) {
   const cls =
     variant === "light"
       ? "bg-card text-primary hover:bg-secondary"
@@ -140,7 +141,7 @@ export function CtaButton({ variant = "solid", destination = "agenda", onClick }
       {destination === "whatsapp" ? (
         <a href={whatsappLink("Hola, vengo de la web de Aerium Medical Center. Quiero solicitar una cita médica.")} target="_blank" rel="noopener noreferrer" onClick={onClick}>Solicitar cita médica</a>
       ) : (
-        <Link to="/agenda" onClick={onClick}>Solicitar cita médica</Link>
+        <Link to="/agenda" search={validateAppointmentSearch({ especialidad: specialtySlug })} onClick={onClick}>Solicitar cita médica</Link>
       )}
     </Button>
   );
@@ -149,7 +150,7 @@ export function CtaButton({ variant = "solid", destination = "agenda", onClick }
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
     <section className="page-hero bg-soft">
-      <div className="mx-auto max-w-7xl px-5 pb-20 pt-40">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-28 md:pb-12 md:pt-32">
         <p data-reveal className="eyebrow">{eyebrow}</p>
         <h1 data-reveal className="mt-4 max-w-3xl text-4xl font-semibold text-primary md:text-5xl">{title}</h1>
         {intro && <p data-reveal className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p>}

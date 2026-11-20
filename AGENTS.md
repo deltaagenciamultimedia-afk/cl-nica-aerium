@@ -34,3 +34,4 @@ use the editor.
 - Scroll entrances use explicit data-reveal targets and one shared IntersectionObserver with Web Animations, plus child-list observation for route content; never mutate React-owned attributes, avoid nested targets, and cancel animations on reduced motion or keyboard focus so hydration and controls stay reliable.
 - Clinic copy lives in src/lib/site.ts and ClinicOverview renders it on the homepage and the legacy clinic page so their content stays consistent.
 - Homepage video motion stays in InteractiveVideoHero with tracked clip particles and pure helpers in hero-motion; initialize browser work after hydration, pause offscreen, and show the poster under reduced motion to keep SSR safe and motion accessible.
+- Appointment links pass a validated specialty slug in route search; key the form by that slug so direct visits, reloads, and same-route navigation initialize the correct editable selection without browser storage.

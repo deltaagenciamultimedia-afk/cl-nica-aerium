@@ -21,7 +21,7 @@ function Especialidades() {
   return (
     <>
       <PageHero eyebrow="Especialidades" title="Nuestras especialidades" intro="Cinco líneas de atención para el cuidado de tu salud respiratoria, alérgica, infecciosa y del sueño." />
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-20 md:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:py-12 md:grid-cols-2 lg:grid-cols-3">
         {specialties.map((s) => <SpecialtyCard key={s.slug} s={s} />)}
       </section>
       <CtaBand />
