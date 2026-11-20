@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import hero from "@/assets/clinica-hero.jpg";
 import { CtaBand, CtaButton } from "@/components/SiteChrome";
-import { specialties } from "@/lib/site";
-import { SpecialtyCard } from "@/components/SpecialtyCard";
 import { Button } from "@/components/ui/button";
 import { ClinicOverview } from "@/components/ClinicOverview";
 
@@ -47,13 +45,6 @@ function Index() {
 
       <ClinicOverview />
 
-      <section className="mx-auto max-w-7xl px-5 py-10">
-        <p data-reveal className="eyebrow">Especialidades</p>
-        <h2 data-reveal className="mt-3 text-3xl font-semibold text-primary md:text-4xl">Más que servicios, soluciones integrales en salud.</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {specialties.map((s) => <SpecialtyCard key={s.slug} s={s} />)}
-        </div>
-      </section>
       <CtaBand />
     </>
   );
