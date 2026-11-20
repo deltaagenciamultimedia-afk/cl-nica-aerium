@@ -1,8 +1,8 @@
-import { Check, HeartHandshake, Microscope, RefreshCcw, ShieldCheck, SlidersHorizontal, Stethoscope, Users } from "lucide-react";
+import { Check, HeartHandshake, Microscope, RefreshCcw, ShieldCheck, SlidersHorizontal, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { clinic } from "@/lib/site";
 
-const approachIcons = [HeartHandshake, Stethoscope, Users, ShieldCheck, SlidersHorizontal];
-const packageIcons = [ShieldCheck, Microscope, RefreshCcw];
+const approachIcons: LucideIcon[] = [HeartHandshake, Stethoscope, Users, ShieldCheck, SlidersHorizontal];
+const packageIcons: LucideIcon[] = [ShieldCheck, Microscope, RefreshCcw];
 
 export function ClinicOverview() {
   return (
