@@ -1,31 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Stethoscope, Microscope, HeartHandshake, UserRound, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import hero from "@/assets/clinica-hero.jpg";
 import { CtaBand, CtaButton } from "@/components/SiteChrome";
 import { specialties } from "@/lib/site";
 import { SpecialtyCard } from "@/components/SpecialtyCard";
 import { Button } from "@/components/ui/button";
+import { ClinicOverview } from "@/components/ClinicOverview";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aerium Medical Center | Especialistas en tu salud" },
-      { name: "description", content: "Alergología, infectología, pruebas respiratorias, estudios de sueño y consultas especializadas en Aerium Medical Center." },
-      { property: "og:title", content: "Aerium Medical Center | Especialistas en tu salud" },
-      { property: "og:description", content: "Atención especializada, tecnología diagnóstica y enfoque integral." },
+      { title: "Aerium Medical Center | La Clínica y tu salud" },
+      { name: "description", content: "Conoce Aerium Medical Center: nuestro equipo multidisciplinario, enfoque integral, paquetes de atención y especialidades para el cuidado de tu salud." },
+      { property: "og:title", content: "Aerium Medical Center | La Clínica y tu salud" },
+      { property: "og:description", content: "Atención segura y humanizada, tecnología diagnóstica y paquetes de atención personalizados." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
 });
-
-const pillars = [
-  { icon: Stethoscope, label: "Atención especializada" },
-  { icon: Microscope, label: "Tecnología diagnóstica" },
-  { icon: HeartHandshake, label: "Enfoque integral" },
-  { icon: UserRound, label: "Experiencia centrada en el paciente" },
-];
 
 function Index() {
   return (
@@ -51,14 +45,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-16 md:grid-cols-4">
-        {pillars.map(({ icon: Icon, label }) => (
-          <div data-reveal key={label} className="pillar-item flex flex-col items-start gap-3">
-            <span className="pillar-icon flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-accent"><Icon /></span>
-            <p className="font-display font-medium text-primary">{label}</p>
-          </div>
-        ))}
-      </section>
+      <ClinicOverview />
 
       <section className="mx-auto max-w-7xl px-5 py-10">
         <p data-reveal className="eyebrow">Especialidades</p>

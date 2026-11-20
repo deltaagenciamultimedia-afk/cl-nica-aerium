@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
-import logo from "@/assets/aerium-logo.jpg.asset.json";
+import logo from "@/assets/logo-aerium.png.asset.json";
 import { contact, whatsappLink } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 
 const nav = [
-  { to: "/la-clinica", label: "La Clínica" },
+  { to: "/", label: "La Clínica" },
   { to: "/especialidades", label: "Especialidades" },
   { to: "/agenda", label: "Agenda" },
   { to: "/contacto", label: "Contacto" },
@@ -71,11 +71,11 @@ export function Header() {
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         <Link to="/" onClick={() => setOpen(false)} aria-label="Aerium Medical Center, inicio" className="site-logo">
-          <img src={logo.url} alt="Aerium Medical Center" className="h-14 w-auto mix-blend-multiply" />
+          <img src={logo.url} alt="Aerium Medical Center" width={1416} height={709} className="h-14 w-auto" />
         </Link>
         <nav aria-label="Menú principal" className="hidden items-center gap-6 md:flex lg:gap-8">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="nav-link text-sm font-medium text-foreground/80" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
+            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="nav-link text-sm font-medium text-foreground/80" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
               {n.label}
             </Link>
           ))}
@@ -88,7 +88,7 @@ export function Header() {
       {open && (
         <nav id="mobile-navigation" aria-label="Menú móvil" className="mobile-navigation flex max-h-[calc(100dvh-5rem)] flex-col gap-2 overflow-y-auto px-5 pb-6 pt-2 md:hidden">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="nav-link w-fit py-3 font-medium" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
+            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} onClick={() => setOpen(false)} className="nav-link w-fit py-3 font-medium" activeProps={{ className: "is-active text-accent", "aria-current": "page" }}>
               {n.label}
             </Link>
           ))}
@@ -142,7 +142,7 @@ export function Footer() {
     <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3">
         <div data-reveal>
-          <img src={logo.url} alt="Aerium Medical Center" className="h-16 w-auto" />
+          <img src={logo.url} alt="Aerium Medical Center" width={1416} height={709} className="h-16 w-auto" />
           <p className="mt-4 text-sm text-muted-foreground">Especialistas en lo que más importa: tu salud.</p>
         </div>
         <div data-reveal className="space-y-2 text-sm">

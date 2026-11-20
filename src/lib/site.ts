@@ -8,6 +8,31 @@ export const contact = {
   hours: "Lunes a viernes: 8:00 a. m. – 12:00 m. y 1:00 p. m. – 4:00 p. m.",
 };
 
+export const clinic = {
+  about: "En Aerium Medical Center ofrecemos una atención especializada, integral y de alta calidad, con un equipo multidisciplinario y tecnología diagnóstica avanzada para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño.",
+  focus: "Atención segura, humanizada y basada en la mejor evidencia científica.",
+  prevention: "Con un enfoque en prevención, diagnóstico oportuno y tratamiento personalizado.",
+  approach: [
+    { title: "Atención integral", detail: "Acompañamiento en las distintas etapas de la vida." },
+    { title: "Diagnóstico preciso", detail: "Apoyo de tecnología diagnóstica avanzada." },
+    { title: "Equipos especializados", detail: "Profesionales con amplia experiencia en sus áreas." },
+    { title: "Coordinación entre especialidades", detail: "Un abordaje articulado para un manejo completo." },
+    { title: "Atención a la medida", detail: "Paquetes según las necesidades del paciente y/o asegurador." },
+  ],
+  packagesIntro: "Según las necesidades del paciente y/o asegurador: consultas, pruebas diagnósticas y seguimiento especializado.",
+  packages: [
+    { title: "Paquetes preventivos", detail: "Para una detección temprana." },
+    { title: "Paquetes diagnósticos", detail: "Para un abordaje integral." },
+    { title: "Paquetes de seguimiento", detail: "Para el control de enfermedades crónicas." },
+  ],
+  reasons: [
+    "Atención especializada y oportuna",
+    "Alta calidad y seguridad",
+    "Experiencia centrada en el paciente",
+    "Soluciones flexibles para pacientes, aseguradores y empresas",
+  ],
+};
+
 export type Specialty = {
   slug: string;
   name: string;
