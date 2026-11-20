@@ -1,76 +1,95 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { Phone, Mail, MessageCircle, Clock } from "lucide-react";
-import { PageHero } from "@/components/SiteChrome";
-import { contact, specialties, whatsappLink } from "@/lib/site";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import onda from "@/assets/agenda-onda.jpg";
+import { contact, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/agenda")({
   head: () => ({
     meta: [
       { title: "Agenda tu cita | Aerium Medical Center" },
-      { name: "description", content: "Solicita tu cita médica en Aerium Medical Center de forma sencilla." },
+      { name: "description", content: "Escríbenos por WhatsApp y te confirmamos fecha y hora." },
       { property: "og:title", content: "Agenda tu cita | Aerium Medical Center" },
-      { property: "og:description", content: "Solicitud de citas y canales de atención." },
+      { property: "og:description", content: "Solicitud de citas por WhatsApp." },
     ],
   }),
   component: Agenda,
 });
 
-const field = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-ring/30";
+const opciones = [
+  "Alergología",
+  "Infectología",
+  "Pruebas respiratorias",
+  "Estudios de sueño",
+  "Consultas por especialistas",
+  "No sé cuál necesito",
+];
 
 function Agenda() {
-  const [sent, setSent] = useState(false);
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.currentTarget)) as { nombre: string; documento: string; telefono: string; correo: string; servicio: string; tipo: string; asegurador: string; fecha: string; franja: string; motivo: string };
-    const msg = [
-      "Hola, quiero solicitar una cita en Aerium Medical Center.",
-      `Nombre: ${d.nombre}`, `Documento: ${d.documento}`, `Teléfono: ${d.telefono}`,
-      d.correo && `Correo: ${d.correo}`, `Servicio: ${d.servicio}`, `Tipo: ${d.tipo}`,
-      `Asegurador/particular: ${d.asegurador}`, d.fecha && `Fecha preferida: ${d.fecha} (${d.franja})`,
-      d.motivo && `Motivo: ${d.motivo}`,
-    ].filter(Boolean).join("\n");
-    window.open(whatsappLink(msg), "_blank");
-    setSent(true);
-  }
+  const [sel, setSel] = useState("No sé cuál necesito");
+  const [mensaje, setMensaje] = useState(
+    "Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita pero no sé con qué especialidad.",
+  );
+  const elegir = (o: string) => {
+    setSel(o);
+    setMensaje(
+      o === "No sé cuál necesito"
+        ? "Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita pero no sé con qué especialidad."
+        : `Hola, vengo de la web de Aerium Medical Center. Quiero agendar una cita de ${o.toLowerCase()}.`,
+    );
+  };
+  const accion = sel === "No sé cuál necesito" ? "Pedir orientación" : `Agendar ${sel.toLowerCase()}`;
   return (
-    <>
-      <PageHero eyebrow="Agenda" title="Solicita tu cita médica" intro="Selecciona el servicio, completa tus datos y nuestro equipo confirmará tu cita por el canal registrado." />
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[1.4fr_1fr]">
-        <form onSubmit={submit} className="grid gap-4 rounded-3xl border border-border bg-card p-8 shadow-soft md:grid-cols-2">
-          <input required name="nombre" placeholder="Nombre completo *" className={field} />
-          <input required name="documento" placeholder="Documento de identidad *" className={field} />
-          <input required name="telefono" type="tel" placeholder="Teléfono / WhatsApp *" className={field} />
-          <input name="correo" type="email" placeholder="Correo electrónico" className={field} />
-          <select required name="servicio" className={field} defaultValue="">
-            <option value="" disabled>Especialidad o servicio *</option>
-            {specialties.map((s) => (
-              <optgroup key={s.slug} label={s.name}>
-                {s.services.map((sv) => <option key={sv.name} value={`${s.name} – ${sv.name}`}>{sv.name}</option>)}
-              </optgroup>
+    <section className="hero-agenda text-primary-foreground">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:grid-cols-2 md:py-28">
+        <div>
+          <p className="ink-35 text-sm">
+            <Link to="/" className="hover:text-primary-foreground">Inicio</Link> <span className="ink-18">/</span> Agenda
+          </p>
+          <p className="eyebrow mt-10 flex items-center gap-3"><span className="inline-block h-px w-8 bg-accent" />Agenda</p>
+          <h1 className="mt-5 text-5xl font-semibold leading-tight md:text-6xl">Agenda tu cita.</h1>
+          <p className="ink-60 mt-5 max-w-md text-lg">Escríbenos por WhatsApp y te confirmamos fecha y hora.</p>
+
+          <p className="ink-80 mt-10 text-sm font-medium">¿Qué especialidad necesitas?</p>
+          <div className="mt-4 flex max-w-lg flex-wrap gap-3">
+            {opciones.map((o) => (
+              <button
+                key={o}
+                onClick={() => elegir(o)}
+                className={`rounded-full border px-4 py-2.5 text-sm font-medium transition ${
+                  sel === o
+                    ? "border-transparent bg-primary-foreground text-primary"
+                    : "border-ink-20 bg-ink-6 ink-80 hover:border-ink-20 hover:text-primary-foreground"
+                }`}
+              >
+                <span className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${sel === o ? "bg-accent" : "bg-accent/60"}`} />
+                {o}
+              </button>
             ))}
-          </select>
-          <select name="tipo" className={field}><option>Primera vez</option><option>Control</option></select>
-          <select name="asegurador" className={field}><option>Particular</option><option>Asegurador / EPS / prepagada</option></select>
-          <div className="grid grid-cols-2 gap-2">
-            <input name="fecha" type="date" className={field} aria-label="Fecha preferida" />
-            <select name="franja" className={field} aria-label="Franja horaria"><option>Mañana</option><option>Tarde</option></select>
           </div>
-          <textarea name="motivo" rows={3} placeholder="Motivo de consulta (opcional)" className={`${field} md:col-span-2`} />
-          <label className="flex gap-2 text-xs text-muted-foreground md:col-span-2">
-            <input required type="checkbox" className="mt-0.5" /> Autorizo el tratamiento de mis datos personales conforme a la política de privacidad.
-          </label>
-          <button className="bg-brand rounded-full px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90 md:col-span-2">Enviar solicitud</button>
-          {sent && <p className="text-sm text-accent md:col-span-2">¡Gracias! Termina el envío en WhatsApp y te confirmaremos tu cita.</p>}
-        </form>
-        <aside className="space-y-5">
-          <h2 className="text-2xl font-semibold text-primary">Canales directos</h2>
-          <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Phone className="text-accent" />{contact.phones.join(" · ")}</a>
-          <a href={whatsappLink("Hola, quiero agendar una cita.")} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><MessageCircle className="text-accent" />Escríbenos por WhatsApp</a>
-          <a href={`mailto:${contact.email}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Mail className="text-accent" />{contact.email}</a>
-          <div className="flex gap-3 rounded-2xl bg-soft p-5"><Clock className="shrink-0 text-accent" /><div><p className="font-semibold text-primary">Asignación de citas</p><p className="text-sm text-muted-foreground">{contact.hours}</p></div></div>
-        </aside>
-      </section>
-    </>
+
+          <p className="eyebrow mt-14">Tu mensaje</p>
+          <textarea
+            value={mensaje}
+            onChange={(e) => setMensaje(e.target.value)}
+            rows={3}
+            className="bg-ink-6 border-l-2 border-accent mt-4 w-full max-w-lg rounded-r-xl px-4 py-3 text-primary-foreground outline-none"
+          />
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href={whatsappLink(mensaje)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-primary transition hover:opacity-90">
+              {accion} <ArrowRight className="h-4 w-4" />
+            </a>
+            <div>
+              <p className="eyebrow">WhatsApp y teléfono</p>
+              <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="mt-1 block text-lg font-medium hover:text-accent">+57 {contact.phones[0]}</a>
+            </div>
+          </div>
+          <p className="ink-35 mt-6 text-sm">Se abre WhatsApp con este mensaje listo. Puedes editarlo antes de enviarlo.</p>
+        </div>
+        <div className="hidden items-center md:flex">
+          <img src={onda} alt="Onda de luz de la marca Aerium" width={1024} height={1024} className="aspect-square w-full rounded-3xl object-cover shadow-soft" />
+        </div>
+      </div>
+    </section>
   );
 }

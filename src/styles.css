@@ -143,3 +143,20 @@
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .reveal.reveal-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+@layer base {
+  .dark { color-scheme: dark; }
+}
+
+@utility panel-dark { background-color: oklch(0.18 0.05 263); }
+@utility ink-80 { color: oklch(0.984 0.003 247.858 / 80%); }
+@utility ink-60 { color: oklch(0.984 0.003 247.858 / 60%); }
+@utility ink-35 { color: oklch(0.984 0.003 247.858 / 35%); }
+@utility ink-18 { color: oklch(0.984 0.003 247.858 / 18%); }
+@utility border-ink-12 { border-color: oklch(0.984 0.003 247.858 / 12%); }
+@utility border-ink-20 { border-color: oklch(0.984 0.003 247.858 / 20%); }
+@utility bg-ink-6 { background-color: oklch(0.984 0.003 247.858 / 6%); }
+@utility bg-lines-dark {
+  background-image: repeating-linear-gradient(90deg, oklch(0.984 0.003 247.858 / 3%) 0 1px, transparent 1px 9px);
+}
+@utility hero-agenda { background-color: oklch(0.17 0.05 263); }
