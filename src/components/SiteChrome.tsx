@@ -99,7 +99,7 @@ export function Header() {
               </Link>
             ),
           )}
-          <CtaButton />
+          <CtaButton destination="whatsapp" />
         </nav>
         <Button variant="ghost" size="icon" className="rounded-full text-primary md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X /> : <Menu />}
@@ -123,21 +123,25 @@ export function Header() {
               )}
             </div>
           ))}
-          <CtaButton onClick={() => setOpen(false)} />
+          <CtaButton destination="whatsapp" onClick={() => setOpen(false)} />
         </nav>
       )}
     </header>
   );
 }
 
-export function CtaButton({ variant = "solid", onClick }: { variant?: "solid" | "light"; onClick?: () => void }) {
+export function CtaButton({ variant = "solid", destination = "agenda", onClick }: { variant?: "solid" | "light"; destination?: "agenda" | "whatsapp"; onClick?: () => void }) {
   const cls =
     variant === "light"
       ? "bg-card text-primary hover:bg-secondary"
       : "bg-brand text-primary-foreground hover:opacity-90";
   return (
     <Button asChild className={`interactive-cta h-auto rounded-full px-6 py-3 text-sm font-semibold shadow-soft ${cls}`}>
-      <Link to="/agenda" onClick={onClick}>Solicitar cita médica</Link>
+      {destination === "whatsapp" ? (
+        <a href={whatsappLink("Hola, vengo de la web de Aerium Medical Center. Quiero solicitar una cita médica.")} target="_blank" rel="noopener noreferrer" onClick={onClick}>Solicitar cita médica</a>
+      ) : (
+        <Link to="/agenda" onClick={onClick}>Solicitar cita médica</Link>
+      )}
     </Button>
   );
 }
