@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
-import onda from "@/assets/agenda-onda.jpg";
+import { ArrowRight, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import { PageHero } from "@/components/SiteChrome";
 import { contact, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/agenda")({
@@ -40,26 +40,20 @@ function Agenda() {
   };
   const accion = sel === "No sé cuál necesito" ? "Pedir orientación" : `Agendar ${sel.toLowerCase()}`;
   return (
-    <section className="hero-agenda text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:grid-cols-2 md:py-28">
+    <>
+      <PageHero eyebrow="Agenda" title="Agenda tu cita." intro="Escríbenos por WhatsApp y te confirmamos fecha y hora." />
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <p className="ink-35 text-sm">
-            <Link to="/" className="hover:text-primary-foreground">Inicio</Link> <span className="ink-18">/</span> Agenda
-          </p>
-          <p className="eyebrow mt-10 flex items-center gap-3"><span className="inline-block h-px w-8 bg-accent" />Agenda</p>
-          <h1 className="mt-5 text-5xl font-semibold leading-tight md:text-6xl">Agenda tu cita.</h1>
-          <p className="ink-60 mt-5 max-w-md text-lg">Escríbenos por WhatsApp y te confirmamos fecha y hora.</p>
-
-          <p className="ink-80 mt-10 text-sm font-medium">¿Qué especialidad necesitas?</p>
-          <div className="mt-4 flex max-w-lg flex-wrap gap-3">
+          <p className="text-sm font-medium text-primary">¿Qué especialidad necesitas?</p>
+          <div className="mt-4 flex flex-wrap gap-3">
             {opciones.map((o) => (
               <button
                 key={o}
                 onClick={() => elegir(o)}
                 className={`rounded-full border px-4 py-2.5 text-sm font-medium transition ${
                   sel === o
-                    ? "border-transparent bg-primary-foreground text-primary"
-                    : "border-ink-20 bg-ink-6 ink-80 hover:border-ink-20 hover:text-primary-foreground"
+                    ? "border-transparent bg-primary text-primary-foreground"
+                    : "border-border bg-card text-foreground/80 hover:border-accent hover:text-primary"
                 }`}
               >
                 <span className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${sel === o ? "bg-accent" : "bg-accent/60"}`} />
@@ -68,28 +62,33 @@ function Agenda() {
             ))}
           </div>
 
-          <p className="eyebrow mt-14">Tu mensaje</p>
+          <p className="eyebrow mt-12">Tu mensaje</p>
           <textarea
             value={mensaje}
             onChange={(e) => setMensaje(e.target.value)}
             rows={3}
-            className="bg-ink-6 border-l-2 border-accent mt-4 w-full max-w-lg rounded-r-xl px-4 py-3 text-primary-foreground outline-none"
+            className="mt-4 w-full max-w-lg rounded-r-xl border border-border border-l-2 border-l-accent bg-card px-4 py-3 text-foreground outline-none focus:ring-2 focus:ring-ring/30"
           />
           <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href={whatsappLink(mensaje)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-primary transition hover:opacity-90">
+            <a href={whatsappLink(mensaje)} target="_blank" rel="noreferrer" className="bg-brand inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-primary-foreground shadow-soft transition hover:opacity-90">
               {accion} <ArrowRight className="h-4 w-4" />
             </a>
             <div>
               <p className="eyebrow">WhatsApp y teléfono</p>
-              <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="mt-1 block text-lg font-medium hover:text-accent">+57 {contact.phones[0]}</a>
+              <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="mt-1 block text-lg font-medium text-primary hover:text-accent">+57 {contact.phones[0]}</a>
             </div>
           </div>
-          <p className="ink-35 mt-6 text-sm">Se abre WhatsApp con este mensaje listo. Puedes editarlo antes de enviarlo.</p>
+          <p className="mt-6 text-sm text-muted-foreground">Se abre WhatsApp con este mensaje listo. Puedes editarlo antes de enviarlo.</p>
         </div>
-        <div className="hidden items-center md:flex">
-          <img src={onda} alt="Onda de luz de la marca Aerium" width={1024} height={1024} className="aspect-square w-full rounded-3xl object-cover shadow-soft" />
-        </div>
-      </div>
-    </section>
+
+        <aside className="space-y-5">
+          <h2 className="text-2xl font-semibold text-primary">Canales directos</h2>
+          <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Phone className="text-accent" />{contact.phones.join(" · ")}</a>
+          <a href={whatsappLink("Hola, quiero agendar una cita.")} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><MessageCircle className="text-accent" />Escríbenos por WhatsApp</a>
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Mail className="text-accent" />{contact.email}</a>
+          <div className="bg-soft flex gap-3 rounded-2xl p-5"><Clock className="shrink-0 text-accent" /><div><p className="font-semibold text-primary">Asignación de citas</p><p className="text-sm text-muted-foreground">{contact.hours}</p></div></div>
+        </aside>
+      </section>
+    </>
   );
 }
