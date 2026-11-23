@@ -19,18 +19,22 @@ export function SpecialtyCard({ s }: { s: Specialty }) {
   const v = visuals[s.slug];
   const Icon = v?.icon ?? ShieldCheck;
   return (
-    <Link data-reveal to="/especialidades/$slug" params={{ slug: s.slug }} className="specialty-card group flex flex-col overflow-hidden rounded-3xl border border-border bg-card">
+    <Link data-reveal to="/especialidades/$slug" params={{ slug: s.slug }} className="specialty-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
       {v && (
-        <div className="aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-[16/10] overflow-hidden">
           <img src={v.img} alt={s.name} width={1024} height={768} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary/55 via-primary/18 to-transparent" />
+          <span aria-hidden className="absolute bottom-3 left-3 grid h-8 w-8 place-items-center rounded-lg bg-card shadow-soft">
+            <Icon className="h-4 w-4 text-accent" />
+          </span>
         </div>
       )}
-      <div className="flex flex-1 flex-col p-7">
-        <p className="flex items-center gap-2 text-sm text-muted-foreground"><Icon className="h-4 w-4 text-accent" />{v?.category}</p>
-        <h3 className="mt-3 text-2xl font-semibold text-primary">{s.name}</h3>
-        <p className="mt-3 flex-1 text-muted-foreground">{s.tagline}</p>
-        <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-5 font-semibold text-accent">
-          Conocer servicio <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+      <div className="flex flex-1 flex-col p-5">
+        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{v?.category}</p>
+        <h3 className="mt-1.5 text-lg font-semibold text-primary">{s.name}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground min-h-[2.75rem]">{s.tagline}</p>
+        <span className="mt-4 inline-flex items-center gap-2 border-t border-border pt-3 text-[13px] font-semibold text-accent">
+          Conocer servicio <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
         </span>
       </div>
     </Link>

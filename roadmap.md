@@ -17,3 +17,4 @@
 - [x] Verify all specialty-to-appointment flows, direct visits, mobile spacing, and existing navigation.
 - [x] Add an online booking button (HealthAtom) to Agenda and the homepage cover.
 - [x] Verify the booking button opens the scheduling page on desktop and mobile.
+- [x] Make the specialty cards more compact and refine their visual details.
