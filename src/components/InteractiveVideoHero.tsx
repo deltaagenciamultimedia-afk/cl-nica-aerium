@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, Pause, Play } from "lucide-react";
 import videoAsset from "@/assets/aerium-salud.mp4.asset.json";
 import posterAsset from "@/assets/aerium-salud-poster.jpg.asset.json";
 import { CtaButton } from "@/components/SiteChrome";
 import { Button } from "@/components/ui/button";
+import { bookingUrl } from "@/lib/site";
 import { coverGeometry, cursorInfluence, particlesAtTime, scrollMotion, shouldPlayHeroVideo } from "@/lib/hero-motion";
 
 export function InteractiveVideoHero() {
@@ -200,6 +201,9 @@ export function InteractiveVideoHero() {
           </p>
           <div data-reveal className="hero-actions mt-8 flex flex-wrap gap-3">
             <CtaButton />
+            <Button asChild className="interactive-cta interactive-link h-auto rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft backdrop-blur-sm hover:bg-primary/90">
+              <a href={bookingUrl} target="_blank" rel="noreferrer"><CalendarCheck className="h-4 w-4" />Reservar en línea <ArrowUpRight className="h-4 w-4" /></a>
+            </Button>
             <Button asChild variant="outline" className="interactive-link h-auto rounded-full border-primary/25 bg-background/70 px-6 py-3 text-sm font-semibold text-primary backdrop-blur-sm hover:bg-secondary hover:text-primary">
               <Link to="/especialidades">Ver especialidades <ArrowRight className="h-4 w-4" /></Link>
             </Button>

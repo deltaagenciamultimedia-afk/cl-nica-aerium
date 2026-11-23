@@ -8,6 +8,9 @@ export const contact = {
   hours: "Lunes a viernes: 8:00 a. m. – 12:00 m. y 1:00 p. m. – 4:00 p. m.",
 };
 
+// Reserva en línea oficial de Aerium (HealthAtom): el paciente elige fecha y hora.
+export const bookingUrl = "https://ff.healthatom.io/ivIXlb";
+
 export const clinic = {
   about: "En Aerium Medical Center ofrecemos una atención especializada, integral y de alta calidad, con un equipo multidisciplinario y tecnología diagnóstica avanzada para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño.",
   focus: "Atención segura, humanizada y basada en la mejor evidencia científica.",

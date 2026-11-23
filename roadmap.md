@@ -15,3 +15,5 @@
 - [x] Preserve the specialty when opening the appointment page from a specialty.
 - [x] Reduce empty space between page titles and content, especially on mobile Agenda and Contacto.
 - [x] Verify all specialty-to-appointment flows, direct visits, mobile spacing, and existing navigation.
+- [x] Add an online booking button (HealthAtom) to Agenda and the homepage cover.
+- [x] Verify the booking button opens the scheduling page on desktop and mobile.

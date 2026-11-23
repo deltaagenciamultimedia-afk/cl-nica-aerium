@@ -52,6 +52,16 @@ describe("Appointment page selection", () => {
     expect(new URL(link.href).searchParams.get("text")).toBe(request);
   });
 
+  it("points every online booking control to the clinic scheduling link", () => {
+    render(<Agenda />);
+    const links = screen.getAllByRole<HTMLAnchorElement>("link", { name: /Reservar en línea/i });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", "https://ff.healthatom.io/ivIXlb");
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
+
   it("updates the selection when another specialty is opened on the same page", () => {
     search.especialidad = "alergologia";
     const { rerender } = render(<Agenda />);

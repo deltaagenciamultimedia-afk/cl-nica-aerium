@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone, Mail, MessageCircle, Clock, CalendarCheck } from "lucide-react";
 import { PageHero } from "@/components/SiteChrome";
-import { contact, specialties, whatsappLink } from "@/lib/site";
+import { bookingUrl, contact, specialties, whatsappLink } from "@/lib/site";
 import { validateAppointmentSearch } from "@/lib/appointments";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -90,6 +90,9 @@ function AppointmentForm({ initialSelection }: { initialSelection: string }) {
             <Button asChild className="interactive-cta interactive-link bg-brand h-auto max-w-full whitespace-normal rounded-full px-6 py-3 font-semibold text-primary-foreground shadow-soft hover:opacity-90">
               <a href={whatsappLink(mensaje)} target="_blank" rel="noreferrer">{accion} <ArrowRight className="h-4 w-4" /></a>
             </Button>
+            <Button asChild className="interactive-cta interactive-link h-auto rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-soft hover:bg-primary/90">
+              <a href={bookingUrl} target="_blank" rel="noreferrer"><CalendarCheck className="h-4 w-4" />Reservar en línea <ArrowUpRight className="h-4 w-4" /></a>
+            </Button>
             <div>
               <p className="eyebrow">WhatsApp y teléfono</p>
               <a href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="mt-1 block text-lg font-medium text-primary hover:text-accent">+57 {contact.phones[0]}</a>
@@ -102,6 +105,7 @@ function AppointmentForm({ initialSelection }: { initialSelection: string }) {
           <h2 data-reveal className="text-2xl font-semibold text-primary">Canales directos</h2>
           <a data-reveal href={`tel:+57${(contact.phones[0] ?? "").replace(/\s/g, "")}`} className="interactive-card flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Phone className="shrink-0 text-accent" /><span className="min-w-0 break-words">{contact.phones.join(" · ")}</span></a>
           <a data-reveal href={whatsappLink("Hola, quiero agendar una cita.")} target="_blank" rel="noreferrer" className="interactive-card flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><MessageCircle className="shrink-0 text-accent" />Escríbenos por WhatsApp</a>
+          <a data-reveal href={bookingUrl} target="_blank" rel="noreferrer" className="interactive-card flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><CalendarCheck className="shrink-0 text-accent" />Reservar en línea con fecha y hora</a>
           <a data-reveal href={`mailto:${contact.email}`} className="interactive-card flex items-center gap-3 rounded-2xl border border-border bg-card p-5"><Mail className="shrink-0 text-accent" /><span className="min-w-0 break-all">{contact.email}</span></a>
           <div data-reveal className="bg-soft flex gap-3 rounded-2xl p-5"><Clock className="shrink-0 text-accent" /><div><p className="font-semibold text-primary">Asignación de citas</p><p className="text-sm text-muted-foreground">{contact.hours}</p></div></div>
         </aside>
