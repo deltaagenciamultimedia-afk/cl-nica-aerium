@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, CalendarCheck, Pause, Play } from "lucide-rea
 import videoAsset from "@/assets/aerium-salud.mp4.asset.json";
 import posterAsset from "@/assets/aerium-salud-poster.jpg.asset.json";
 import { Button } from "@/components/ui/button";
+import { TypewriterHeading } from "@/components/TypewriterHeading";
 import { bookingUrl } from "@/lib/site";
 import { coverGeometry, cursorInfluence, particlesAtTime, scrollMotion, shouldPlayHeroVideo } from "@/lib/hero-motion";
 
@@ -192,9 +193,12 @@ export function InteractiveVideoHero() {
       <div className="video-hero-content mx-auto w-full max-w-7xl px-5">
         <div className="video-hero-copy">
           <p data-reveal className="hero-brand-name font-display font-medium text-primary">Aerium Medical Center</p>
-          <h1 data-reveal id="hero-title" className="mt-5 font-semibold text-primary">
-            Especialistas en lo que más importa: <span className="text-accent">tu salud.</span>
-          </h1>
+          <TypewriterHeading
+            id="hero-title"
+            plain="Especialistas en lo que más importa: "
+            accent="tu salud."
+            className="mt-5 font-semibold text-primary"
+          />
           <p data-reveal className="hero-description mt-6 max-w-lg text-foreground/80">
             Atención especializada, integral y de alta calidad para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño.
           </p>

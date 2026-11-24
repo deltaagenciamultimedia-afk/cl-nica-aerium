@@ -114,6 +114,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <style>{"main [data-reveal], footer [data-reveal] { opacity: 1 !important; translate: none !important; } .hero-title-plain { opacity: 1 !important; }"}</style>
+        </noscript>
         {children}
         <Scripts />
       </body>

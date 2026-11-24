@@ -254,6 +254,19 @@
 .video-hero-copy h1 { font-size: 56px; line-height: 1.12; letter-spacing: 0; text-wrap: balance; }
 .hero-description { font-size: 18px; line-height: 1.65; }
 .video-hero-playback { position: absolute; right: 28px; bottom: 35px; }
+.hero-title-plain { opacity: 0; }
+.hero-caret {
+  display: inline-block;
+  width: 0.07em;
+  min-width: 3px;
+  height: 0.88em;
+  margin-left: 0.05em;
+  border-radius: 999px;
+  background: var(--accent);
+  translate: 0 0.09em;
+  animation: hero-caret-blink 1.05s ease-in-out infinite;
+}
+@keyframes hero-caret-blink { 50% { opacity: 0.08; } }
 @media (min-width: 1600px) {
   .video-hero-copy { max-width: 565px; }
   .video-hero-wash { background: var(--hero-wash); }
@@ -285,6 +298,7 @@
 @media (prefers-reduced-motion: reduce) {
   .video-hero-media { transform: none; will-change: auto; }
   .video-hero-video, .video-hero-reaction { visibility: hidden; }
+  .hero-caret { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
