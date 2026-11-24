@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { TypewriterHeading } from "@/components/TypewriterHeading";
 import { bookingUrl } from "@/lib/site";
 import { coverGeometry, cursorInfluence, particlesAtTime, scrollMotion, shouldPlayHeroVideo } from "@/lib/hero-motion";
+import { cn } from "@/lib/utils";
 
 export function InteractiveVideoHero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -16,6 +17,7 @@ export function InteractiveVideoHero() {
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [titleDone, setTitleDone] = useState(false);
   const pausedRef = useRef(false);
 
   useEffect(() => {
@@ -198,11 +200,12 @@ export function InteractiveVideoHero() {
             plain="Especialistas en lo que más importa: "
             accent="tu salud."
             className="mt-5 font-semibold text-primary"
+            onComplete={() => setTitleDone(true)}
           />
-          <p data-reveal className="hero-description mt-6 max-w-lg text-foreground/80">
+          <p className={cn("hero-sequenced hero-description mt-6 max-w-lg text-foreground/80", titleDone && "is-visible")}>
             Atención especializada, integral y de alta calidad para el cuidado de la salud respiratoria, alérgica, infecciosa y del sueño.
           </p>
-          <div data-reveal className="hero-actions mt-8 flex flex-wrap gap-3">
+          <div className={cn("hero-sequenced hero-actions mt-8 flex flex-wrap gap-3", titleDone && "is-visible")}>
             <Button asChild className="interactive-cta interactive-link h-auto rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft backdrop-blur-sm hover:bg-primary/90">
               <a href={bookingUrl} target="_blank" rel="noreferrer"><CalendarCheck className="h-4 w-4" />Reservar en línea <ArrowUpRight className="h-4 w-4" /></a>
             </Button>

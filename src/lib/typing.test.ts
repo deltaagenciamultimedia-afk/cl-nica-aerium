@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitTypedText, typedCountAt } from "./typing";
+import { splitTypedText, typedChars, typedCountAt } from "./typing";
 
 const PLAIN = "Especialistas en lo que más importa: ";
 const ACCENT = "tu salud.";
@@ -30,5 +30,15 @@ describe("Portada: escritura del título", () => {
   it("mantiene el título íntegro al sumar las dos partes", () => {
     const full = splitTypedText(PLAIN, ACCENT, PLAIN.length + ACCENT.length);
     expect(full.plain + full.accent).toBe(PLAIN + ACCENT);
+  });
+
+  it("revela los caracteres en orden y marca el resaltado", () => {
+    expect(typedChars(PLAIN, ACCENT, 0)).toEqual([]);
+    const chars = typedChars(PLAIN, ACCENT, PLAIN.length + 2);
+    expect(chars.map((c) => c.char).join("")).toBe(PLAIN + "tu");
+    expect(chars[0]).toEqual({ char: "E", accent: false });
+    expect(chars[PLAIN.length - 1]).toEqual({ char: " ", accent: false });
+    expect(chars[PLAIN.length]).toEqual({ char: "t", accent: true });
+    expect(typedChars(PLAIN, ACCENT, 9999)).toHaveLength(PLAIN.length + ACCENT.length);
   });
 });

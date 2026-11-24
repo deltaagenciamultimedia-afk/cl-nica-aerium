@@ -11,3 +11,16 @@ export function splitTypedText(plain: string, accent: string, count: number) {
     accent: accent.slice(0, Math.max(0, typed - plain.length)),
   };
 }
+
+export type TypedChar = { char: string; accent: boolean };
+
+/** Characters revealed so far, in order, flagged when they belong to the accent part. */
+export function typedChars(plain: string, accent: string, count: number): TypedChar[] {
+  const full = plain + accent;
+  const revealed = Math.max(0, Math.min(full.length, count));
+  const chars: TypedChar[] = [];
+  for (let index = 0; index < revealed; index++) {
+    chars.push({ char: full.charAt(index), accent: index >= plain.length });
+  }
+  return chars;
+}
