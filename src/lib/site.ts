@@ -1,7 +1,7 @@
-// Datos de contacto heredados del documento de Clínica Respiratoria y de Alergias:
-// deben validarse antes de publicar como datos oficiales de Aerium.
+// Teléfonos, correo y horarios siguen heredados del documento de Clínica Respiratoria
+// y de Alergias: deben validarse antes de publicar como datos oficiales de Aerium.
 export const contact = {
-  address: "Piedra de Bolívar, Diagonal 30 No. 30B-24, Cartagena de Indias, Bolívar",
+  address: "Calle 147 No. 17-78, Edificio Soko 147, Oficina 208, Bogotá",
   phones: ["301 510 2176", "300 910 9854"],
   whatsapp: "573015102176",
   email: "citas2@clinialergias.com",
